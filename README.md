@@ -6,7 +6,7 @@ REDMI K90 至尊版（`warsaw`）自用风扇控制小工具。混合形态：**
 |---|---|
 | 适用机型 | REDMI K90 至尊版（`warsaw` / `M332BF`），HyperOS 4 / Android 17 |
 | 形态 | Root App（主功能）+ 可选 LSPosed 模块（同一 APK，libxposed API 102） |
-| 当前版本 | 1.9.2（versionCode 45） |
+| 当前版本 | 1.9.3（versionCode 46） |
 | 包名 | `io.github.wumisc.k90fan` |
 | 最低系统 | Android 13（minSdk 33 / compileSdk 37） |
 
