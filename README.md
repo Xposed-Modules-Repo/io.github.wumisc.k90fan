@@ -6,7 +6,7 @@ REDMI K90 至尊版（`warsaw`）自用风扇控制小工具。混合形态：**
 |---|---|
 | 适用机型 | REDMI K90 至尊版（`warsaw` / `M332BF`），HyperOS 4 / Android 17 |
 | 形态 | Root App（主功能）+ 可选 LSPosed 模块（同一 APK，libxposed API 102） |
-| 当前版本 | 1.8.1（versionCode 42） |
+| 当前版本 | 1.9.0（versionCode 43） |
 | 包名 | `io.github.wumisc.k90fan` |
 | 最低系统 | Android 13（minSdk 33 / compileSdk 37） |
 
@@ -20,7 +20,7 @@ REDMI K90 至尊版（`warsaw`）自用风扇控制小工具。混合形态：**
 - **分应用档位**：给每个应用单独指定 0–4 档或跟随全局，亮屏命中即时生效；支持搜索、只看已配置、批量设档与清规则。
 - **恒温巡航**：目标机身温度 PI 闭环。
 - **快捷入口**：控制中心磁贴（实时转速 / 动态风车图标）、桌面小部件、悬浮控制面板、长按应用快捷方式；支持常驻通知与日志开关。
-- **首页 2D 动画插画**：夕阳公园长椅场景，老爷爷轻拍小孩头顶、小孩举着四色纸风车；风车随转速旋转，云朵、草叶、野花、刘海与呆毛随风摆动，眼睛固定闭眼笑。
+- **首页 2D 动画插画**：夕阳公园长椅场景，统一描边 + 赛璐璐明暗的 2D 动画绘本风；老爷爷轻拍小孩头顶、小孩举着四色折纸风车，摸头手与握风车手改为连贯的卡通手部剪影；风车随转速旋转，云朵、草叶、野花、刘海与呆毛随风摆动，眼睛固定闭眼笑。
 - **LSPosed 可选兜底**：作用域 `com.miui.powerkeeper`、`com.android.settings`、`com.android.systemui`；拦截 `Settings.System.putIntForUser` 对 `cooling_fan_enable / fan_level / fan_mode` 的写入，仅在守护接管（`k90fan_governor=1`）时生效。
 
 ## 安装
