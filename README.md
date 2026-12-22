@@ -6,7 +6,7 @@ REDMI K90 至尊版（`warsaw`）自用风扇控制小工具。混合形态：**
 |---|---|
 | 适用机型 | REDMI K90 至尊版（`warsaw` / `M332BF`），HyperOS 4 / Android 17 |
 | 形态 | Root App（主功能）+ 可选 LSPosed 模块（同一 APK，libxposed API 102） |
-| 当前版本 | 1.9.3（versionCode 46） |
+| 当前版本 | 1.10.0（versionCode 47） |
 | 包名 | `io.github.wumisc.k90fan` |
 | 最低系统 | Android 13（minSdk 33 / compileSdk 37） |
 
@@ -21,14 +21,15 @@ REDMI K90 至尊版（`warsaw`）自用风扇控制小工具。混合形态：**
 - **恒温巡航**：目标机身温度 PI 闭环。
 - **快捷入口**：控制中心磁贴（实时转速 / 动态风车图标）、桌面小部件、悬浮控制面板、长按应用快捷方式；支持常驻通知与日志开关。
 - **首页 2D 动画插画（四季 + 深色回家）**：浅色模式按月份自动切换春樱、夏荫、秋枫、冬雪四套 2D 动画原画；深色模式切换为冬日傍晚老爷爷牵着小孙女回家的暖灯背影场景；四色折纸风车始终作为独立图层随转速旋转，并随风切换花瓣、落叶、飘雪与浮尘效果，眼睛固定闭眼笑。
-- **LSPosed 可选兜底**：作用域 `com.miui.powerkeeper`、`com.android.settings`、`com.android.systemui`；拦截 `Settings.System.putIntForUser` 对 `cooling_fan_enable / fan_level / fan_mode` 的写入，仅在守护接管（`k90fan_governor=1`）时生效。
+- **LSPosed 可选兜底**：作用域 `com.miui.powerkeeper`、`com.android.settings`、`com.android.systemui`、`com.miui.securitycenter`（游戏加速）；拦截 `Settings.System.putIntForUser` 对 `cooling_fan_enable / fan_level / fan_mode` 的写入，仅在守护接管（`k90fan_governor=1`）时生效，防止温控与游戏加速改回档位。
+- **系统设置页与 SystemUI 磁贴接管**：设置「散热风扇」页注入旋风管家接管开关、模式下拉框与打开 App 入口；系统原生风扇详情面板未接管时保留原厂选项并追加接管行，接管后替换为旋风管家接管开关与全部模式；通过受控 ContentProvider 桥接 App 进程。
 
 ## 安装
 
 1. 在 SukiSU / KernelSU / Magisk 里给「旋风管家」授权 root。
 2. 打开 App →「部署并启动」，会写入守护脚本、开机自启项并拉起守护进程。
 3. 系统原生风扇设置页保持任意原厂模式即可，守护进程会覆盖占空比。
-4. 可选：在 LSPosed 中启用「旋风管家」，作用域勾选**电量和性能、设置、系统界面**三项；更新脚本后无需手动重装。
+4. 可选：在 LSPosed 中启用「旋风管家」，作用域勾选**电量和性能、设置、系统界面、安全中心（游戏加速）**四项；更新后重启对应系统进程或重启手机生效。
 5. 想常驻就保持「开机自启」开启；不想常驻就关闭接管或自启。
 
 ## 节点与转速口径
