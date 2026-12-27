@@ -89,6 +89,13 @@ export JAVA_HOME=/path/to/jdk21
 
 深空底色 + 青蓝霓虹：切角面板、HUD 角标、发光描边、机械表盘式转速环、等宽数字；浅色主题自动切成冷白蓝。
 
+## 1.12.3：守护进程后台探测节流与热路径继续减负
+
+- **重探测节流**：前台包 `dumpsys activity activities` 从每轮（2 秒）一次降为每 2 轮（默认 4 秒）一次并缓存；可见窗口 `dumpsys window windows` 最多每 8 秒重扫一次，结果缓存为游戏包名，小窗游戏识别、5 秒粘性与分应用规则保持生效。
+- **热路径去掉更多 fork**：配置变更检测从每轮 `md5sum` 改为 shell 内建 `read` 整份文本比较；`read_rpm` / `read_charge` / `read_capacity` / `read_current_ua` / `read_screen` 改为写全局变量，不再用 `$(...)` 开子 shell；`governor.log` 体积检查从每轮改为每 150 轮（约 5 分钟）一次。
+- **修复软启动变量覆盖**：`write_pwm_once` 内用 `d` 覆盖了 `write_duty` 的目标占空比，导致大跨度升档只写到第一阶 20% 就退出软启动循环；改用独立的 `_wd`，软启动能逐阶升到目标。
+- **测试**：新增热路径与节流断言，100 项单测全部通过。
+
 ## 1.12.2：设置页注入防误伤 + 看门狗防休眠误杀
 
 - **修复设置卡片误入其它设置页**：`MiuiCoolingFanSettings` 的 `onResume` 可能继承自公共基类，Hook 会命中所有子类页面，之前会在「选择蓝牙设备」等无关页面注入「旋风管家」卡片并把原生选项全部隐藏。现在回调里先校验 `fragmentClass.isInstance(self)`，且找不到散热风扇原生 key（`cooling_fan_settings` / `fan_other_features_category`）时直接返回，双保险杜绝误注入。
