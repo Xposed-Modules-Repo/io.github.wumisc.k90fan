@@ -1,5 +1,12 @@
 # 更新日志
 
+## 1.12.3 · 60 — 守护后台探测节流 + 热路径去 fork + 软启动修复
+
+- 前台包探测节流：dumpsys activity activities 从每轮 2 秒降为每 2 轮约 4 秒一次并缓存；可见窗口 dumpsys window windows 最多每 8 秒重扫一次，结果缓存为游戏包名，小窗游戏识别、粘性与分应用规则保持生效。
+- 热路径去 fork：配置变更比较不再每轮跑 md5sum，改用 shell 内建 read 比较整份文本；read_rpm / read_charge / read_capacity / read_current_ua / read_screen 改写全局变量不再开子 shell；日志体积检查改为每 150 轮一次。
+- 修复软启动变量覆盖：write_pwm_once 内覆盖了 write_duty 的目标占空比 d，导致大跨度升档只写到第一阶 20% 就退出循环；改用独立 _wd，软启动逐阶升到目标。
+- 100 项单元测试全部通过。
+
 ## 1.12.2 · 59 — 设置页注入防误伤 + 看门狗防休眠误杀
 
 - 修复设置卡片误入其它设置页：MiuiCoolingFanSettings 的 onResume 可能继承自公共基类，Hook 会命中所有子类页面，导致「选择蓝牙设备」等无关页面被注入「旋风管家」卡片并隐藏原生选项。现在回调先校验 fragmentClass.isInstance(self)，且找不到散热风扇原生 key 时直接返回，双重保险杜绝误注入。
